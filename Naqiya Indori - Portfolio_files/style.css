@@ -63,3 +63,29 @@ body{font-size:17px}
 .timeline-meta>span{min-width:0}
 .timeline-meta>span:last-child{text-align:right;margin-left:auto;overflow-wrap:anywhere}
 @media(max-width:900px){.timeline-meta>span:last-child{margin-left:0;text-align:left}}
+
+/* Make each toolkit mark fill more of its tile and use familiar brand colors. */
+.tech-icon{width:44px;height:44px;flex:0 0 44px;font-size:27px;line-height:1}
+.tech-icon svg{display:block;width:34px;height:34px}
+.icon-js{background:#f7df1e;border-color:#f7df1e;color:#20230d;font-size:20px}
+.icon-java{font-size:32px;color:#e76f00}
+.icon-sql{font-size:13px;font-weight:800;color:#4479a1}
+.icon-react{font-size:34px;color:#61dafb}
+.icon-html{background:#e34f26;border-color:#e34f26;color:#fff;clip-path:polygon(8% 0,92% 0,84% 86%,50% 100%,16% 86%);font-size:28px}
+.icon-css{background:#1572b6;border-color:#1572b6;color:#fff;clip-path:polygon(8% 0,92% 0,84% 86%,50% 100%,16% 86%);font-size:28px}
+.icon-tailwind{font-size:34px;color:#38bdf8}
+.icon-node{font-size:32px;color:#539e43}
+.icon-express{font-size:20px;font-weight:800;letter-spacing:-1px}
+.icon-api{font-size:15px;font-weight:800;color:#7661a8}
+.icon-mongo{font-size:30px;color:#47a248}
+.icon-git{font-size:31px;color:#f05032}
+.icon-github{font-size:16px;font-weight:800;color:#24292f}
+.icon-vscode{font-size:23px;color:#007acc}
+.icon-linux{font-size:29px;border:0;background:transparent}
+.concept-icon{font:700 12px var(--mono);color:#6c7b55}
+.icon-ts{font-size:17px;font-weight:800;background:#3178c6;color:white;border-color:#3178c6}
+.icon-pg{font-size:16px;font-weight:800;color:#336791}
+.icon-jwt{font-size:13px;font-weight:800;color:#b28749}
+
+/* Show the supplied square portfolio artwork without cropping it. */
+.hero-art{display:block;height:auto;aspect-ratio:1;object-fit:contain;background:transparent;color:inherit}
