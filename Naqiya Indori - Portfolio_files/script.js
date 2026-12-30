@@ -24,3 +24,19 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('naqiya-portfolio-theme', root.dataset.theme);
   updateThemeControl();
 });
+
+document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+  const slides = [...carousel.querySelectorAll('.project-shots img')];
+  const status = carousel.querySelector('.carousel-status');
+  let current = 0;
+
+  carousel.querySelectorAll('[data-direction]').forEach((button) => {
+    button.addEventListener('click', () => {
+      current = (current + (button.dataset.direction === 'next' ? 1 : -1) + slides.length) % slides.length;
+      slides.forEach((slide, index) => {
+        slide.hidden = index !== current;
+      });
+      status.textContent = `${current + 1} / ${slides.length}`;
+    });
+  });
+});

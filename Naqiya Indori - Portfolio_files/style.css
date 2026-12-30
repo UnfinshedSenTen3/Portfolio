@@ -67,6 +67,7 @@ body{font-size:17px}
 /* Make each toolkit mark fill more of its tile and use familiar brand colors. */
 .tech-icon{width:44px;height:44px;flex:0 0 44px;font-size:27px;line-height:1}
 .tech-icon svg{display:block;width:34px;height:34px}
+.tech-icon img{display:block;width:32px;height:32px;object-fit:contain}
 .icon-js{background:#f7df1e;border-color:#f7df1e;color:#20230d;font-size:20px}
 .icon-java{font-size:32px;color:#e76f00}
 .icon-sql{font-size:13px;font-weight:800;color:#4479a1}
@@ -76,7 +77,8 @@ body{font-size:17px}
 .icon-tailwind{font-size:34px;color:#38bdf8}
 .icon-node{font-size:32px;color:#539e43}
 .icon-express{font-size:20px;font-weight:800;letter-spacing:-1px}
-.icon-api{font-size:15px;font-weight:800;color:#7661a8}
+.icon-api{font-size:15px;font-weight:800;color:#8aa83b}
+.icon-api svg{width:38px;height:32px}
 .icon-mongo{font-size:30px;color:#47a248}
 .icon-git{font-size:31px;color:#f05032}
 .icon-github{font-size:16px;font-weight:800;color:#24292f}
@@ -85,15 +87,22 @@ body{font-size:17px}
 .concept-icon{font:700 12px var(--mono);color:#6c7b55}
 .icon-ts{font-size:17px;font-weight:800;background:#3178c6;color:white;border-color:#3178c6}
 .icon-pg{font-size:16px;font-weight:800;color:#336791}
+.icon-github img{width:31px;height:31px}
+.icon-pg img{width:34px;height:34px}
 .icon-jwt{font-size:13px;font-weight:800;color:#b28749}
 
 /* Show the supplied square portfolio artwork without cropping it. */
 .hero-art{display:block;height:auto;aspect-ratio:1;object-fit:contain;background:transparent;color:inherit}
 
-.project-gallery{padding:0;background:#dce6cf}
-.project-gallery .visual-top{position:absolute;z-index:2;top:12px;left:16px;right:16px;color:var(--ink)}
+.project-gallery,.project-featured .project-gallery{height:auto;min-height:245px;aspect-ratio:2.1/1;padding:0;background:var(--bg)}
+.project-gallery .visual-top{position:absolute;z-index:4;top:0;left:0;right:0;height:43px;padding:0 18px;background:var(--bg);color:var(--ink);border:0}
 .project-gallery .visual-index{z-index:2;color:var(--ink)}
-.project-shots{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;padding:42px 14px 14px;overflow:hidden}
-.project-shots img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;filter:sepia(.1) saturate(.78) hue-rotate(18deg);border:1px solid rgba(28,39,27,.17)}
-.project-shots img:first-child{grid-row:1 / span 2}
+.project-shots{position:absolute;inset:43px 0 0;display:flex;align-items:center;justify-content:center;padding:0 48px;overflow:hidden}
+.project-shots img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:sepia(.1) saturate(.78) hue-rotate(18deg);border:0;background:transparent}
+.project-shots img[hidden]{display:none}
+.carousel-controls{position:absolute;z-index:3;inset:0 10px;display:flex;align-items:center;justify-content:space-between;color:#20251c;pointer-events:none}
+.carousel-controls button{pointer-events:auto;border:0;background:rgba(247,247,243,.92);border-radius:50%;box-shadow:0 2px 8px rgba(28,39,27,.18);width:38px;height:38px;padding:0;cursor:pointer;font:500 26px/1 var(--display)}
+.carousel-controls button:hover,.carousel-controls button:focus-visible{color:#71933c}
+.carousel-status{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);min-width:34px;text-align:center;font:11px var(--mono);color:var(--ink);background:rgba(247,247,243,.88);padding:2px 6px}
+.visual-arrow{font-size:19px;color:#20251c}
 .hero-actions{flex-wrap:wrap;gap:16px 22px}
