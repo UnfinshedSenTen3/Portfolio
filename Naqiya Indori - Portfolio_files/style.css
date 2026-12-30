@@ -57,3 +57,9 @@ body{font-size:17px}
 .header-social a{font-size:17px;width:38px;height:38px}
 @media(max-width:760px){.main-nav,.theme-toggle,.site-footer p,.footer-links{font-size:17px}.header-social a{font-size:17px;width:34px;height:34px}}
 @media(max-width:420px){.main-nav a,.footer-links{font-size:17px}.header-social a{font-size:17px;width:32px;height:32px}}
+
+/* Keep timeline dates readable when the experience column gets narrow. */
+.timeline-meta{flex-wrap:wrap;align-items:flex-start;gap:4px 14px}
+.timeline-meta>span{min-width:0}
+.timeline-meta>span:last-child{text-align:right;margin-left:auto;overflow-wrap:anywhere}
+@media(max-width:900px){.timeline-meta>span:last-child{margin-left:0;text-align:left}}
