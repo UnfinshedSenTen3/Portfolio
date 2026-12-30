@@ -25,6 +25,41 @@ themeToggle.addEventListener('click', () => {
   updateThemeControl();
 });
 
+const scrollPositionKey = `naqiya-portfolio-scroll:${location.pathname}`;
+let scrollSaveFrame = 0;
+
+function saveScrollPosition() {
+  sessionStorage.setItem(scrollPositionKey, String(window.scrollY));
+}
+
+window.addEventListener('scroll', () => {
+  if (scrollSaveFrame) return;
+  scrollSaveFrame = requestAnimationFrame(() => {
+    saveScrollPosition();
+    scrollSaveFrame = 0;
+  });
+}, { passive: true });
+window.addEventListener('pagehide', saveScrollPosition);
+
+const navigationEntry = performance.getEntriesByType('navigation')[0];
+if (navigationEntry?.type === 'reload') {
+  history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', () => {
+    const storedPosition = sessionStorage.getItem(scrollPositionKey);
+    if (storedPosition === null) return;
+    const savedPosition = Number(storedPosition);
+    if (!Number.isFinite(savedPosition)) return;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, savedPosition);
+    requestAnimationFrame(() => {
+      root.style.scrollBehavior = previousBehavior;
+    });
+  }, { once: true });
+} else {
+  history.scrollRestoration = 'auto';
+}
+
 document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   const slides = [...carousel.querySelectorAll('.project-shots img')];
   const status = carousel.querySelector('.carousel-status');
